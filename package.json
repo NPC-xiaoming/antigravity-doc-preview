@@ -1,0 +1,27 @@
+{
+  "name": "antigravity-doc-preview",
+  "version": "1.1.0",
+  "description": "Portable Antigravity plugin to preview Word, Excel, PowerPoint, PDF, images, and Markdown directly in the side pane.",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build:ui": "vite build && node -e \"const fs=require('fs'); fs.renameSync('dist/index.html','dist/app.html');\"",
+    "build:server": "esbuild server/index.mjs --bundle --platform=node --format=esm --target=node20 --outfile=dist/server.mjs --banner:js=\"import { createRequire as __docPreviewCreateRequire } from 'node:module'; const require = __docPreviewCreateRequire(import.meta.url);\"",
+    "build": "npm run build:ui && npm run build:server"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/ext-apps": "latest",
+    "@modelcontextprotocol/sdk": "latest",
+    "docx-preview": "latest",
+    "esbuild": "^0.25.0",
+    "jszip": "^3.10.1",
+    "mammoth": "latest",
+    "marked": "latest",
+    "pdfjs-dist": "latest",
+    "pptx-preview": "latest",
+    "vite": "^6.2.0",
+    "vite-plugin-singlefile": "^2.0.3",
+    "xlsx": "latest",
+    "zod": "^4.2.0"
+  }
+}

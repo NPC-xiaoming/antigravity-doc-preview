@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>文档预览</title>
+  </head>
+  <body>
+    <div id="app" class="app-shell">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="btn-toggle-browser" class="icon-btn" title="文件浏览">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+            </svg>
+            <span class="btn-label">文件</span>
+          </button>
+          <div id="current-file-meta" class="file-meta hidden">
+            <span id="format-badge" class="badge">DOCX</span>
+            <span id="current-file-name" class="file-name" title=""></span>
+          </div>
+          <div id="browser-title" class="browser-title">文档预览</div>
+        </div>
+        <div id="format-toolbar" class="topbar-center"></div>
+        <div class="topbar-right">
+          <label id="local-file-picker-label" class="icon-btn file-picker-btn" title="打开本地文件">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="17 8 12 3 7 8"/>
+              <line x1="12" y1="3" x2="12" y2="15"/>
+            </svg>
+            <span class="btn-label">打开本地文件</span>
+            <input id="local-file-input" type="file" accept=".docx,.doc,.rtf,.xlsx,.xls,.xlsm,.csv,.tsv,.ods,.pptx,.ppt,.pdf,.png,.jpg,.jpeg,.gif,.webp,.svg,.bmp,.ico,.avif,.md,.markdown,.txt,.json,.xml,.yaml,.yml,.log" hidden />
+          </label>
+        </div>
+      </header>
+
+      <main class="main-area">
+        <aside id="browser-panel" class="browser-panel">
+          <div class="browser-controls">
+            <div class="path-bar">
+              <button id="btn-parent-dir" class="icon-btn compact" title="上一级目录">↑</button>
+              <input id="dir-path-input" class="path-input" type="text" placeholder="输入目录路径..." />
+              <button id="btn-go-dir" class="icon-btn compact" title="前往">进入</button>
+            </div>
+            <div id="quick-roots" class="quick-roots"></div>
+            <div class="filter-row">
+              <div id="category-pills" class="category-pills">
+                <button class="pill active" data-cat="all">全部</button>
+                <button class="pill" data-cat="word">Word</button>
+                <button class="pill" data-cat="excel">Excel</button>
+                <button class="pill" data-cat="ppt">PPT</button>
+                <button class="pill" data-cat="pdf">PDF</button>
+                <button class="pill" data-cat="image">图片</button>
+              </div>
+              <div class="search-row">
+                <input id="file-search-input" class="search-input" type="search" placeholder="筛选当前目录文件名..." />
+                <label class="show-all-label">
+                  <input id="chk-show-all" type="checkbox" />
+                  <span>显示全部文件</span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <div id="recent-section" class="recent-section hidden">
+            <div class="section-heading">最近打开</div>
+            <div id="recent-list" class="recent-list"></div>
+          </div>
+
+          <div class="entries-section">
+            <div id="entries-status" class="entries-status"></div>
+            <div id="entries-list" class="entries-list"></div>
+          </div>
+        </aside>
+
+        <section id="viewer-panel" class="viewer-panel hidden">
+          <div id="loading-overlay" class="loading-overlay hidden">
+            <div class="loading-card">
+              <div class="spinner"></div>
+              <div id="loading-text" class="loading-text">正在加载文档...</div>
+              <div id="loading-progress-wrap" class="progress-wrap hidden">
+                <div id="loading-progress-bar" class="progress-bar"></div>
+              </div>
+            </div>
+          </div>
+          <div id="viewer-content" class="viewer-content"></div>
+        </section>
+      </main>
+
+      <div id="drop-overlay" class="drop-overlay hidden">
+        <div class="drop-card">
+          <div class="drop-icon">📄</div>
+          <div class="drop-title">松开鼠标即可预览文件</div>
+          <div class="drop-sub">支持 Word / Excel / PPT / PDF / 图片 / Markdown</div>
+        </div>
+      </div>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

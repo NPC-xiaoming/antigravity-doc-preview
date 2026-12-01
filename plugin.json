@@ -1,0 +1,31 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "doc-preview",
+  "displayName": "Doc Preview",
+  "version": "1.1.0",
+  "description": "Preview Word (.docx/.doc/.rtf), Excel (.xlsx/.xls/.csv), PowerPoint (.pptx/.ppt), PDF, images, and Markdown directly in Antigravity's side pane.",
+  "logo": "assets/logo.svg",
+  "author": {
+    "name": "NPC-xiaoming",
+    "url": "https://github.com/NPC-xiaoming"
+  },
+  "homepage": "https://github.com/NPC-xiaoming/antigravity-doc-preview",
+  "repository": "https://github.com/NPC-xiaoming/antigravity-doc-preview",
+  "license": "MIT",
+  "keywords": [
+    "word",
+    "docx",
+    "excel",
+    "xlsx",
+    "powerpoint",
+    "pptx",
+    "pdf",
+    "preview",
+    "office"
+  ],
+  "suggestedPrompts": [
+    "Open the Document Preview side pane and browse files in my workspace",
+    "Preview this Word or PDF document in the side pane",
+    "Open this Excel spreadsheet or PowerPoint deck in the side pane"
+  ]
+}
